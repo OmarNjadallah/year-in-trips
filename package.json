@@ -1,0 +1,21 @@
+{
+  "name": "year-in-trips",
+  "version": "1.0.0",
+  "description": "A video of your year in trips, made on your own device from your Google Maps Timeline.",
+  "scripts": {
+    "build": "node build.mjs",
+    "map": "node tools/make-map.mjs",
+    "examples": "node tools/make-examples.mjs",
+    "test": "node --test test/trips.test.mjs test/promise.test.mjs",
+    "test:browser": "node test/browser.mjs videos"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "mapshaper": "^0.8.39",
+    "mp4-muxer": "^5.2.2",
+    "playwright-core": "^1.63.0"
+  },
+  "private": true,
+  "type": "module"
+}

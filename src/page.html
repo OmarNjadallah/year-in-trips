@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This line is the promise: the browser itself refuses every connection this page could try to make. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '%HASH%'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year in trips</title>
+<link rel="icon" href="data:,">
+<style>
+%CSS%
+</style>
+</head>
+<body>
+<main id="start">
+  <h1>Your year in trips</h1>
+  <p>A video of every trip, made on this device. Nothing is uploaded.</p>
+  <button id="open" class="main">Open my Timeline file</button>
+  <button id="type">Type my cities</button>
+  <button id="sample" class="link">See a made-up year</button>
+  <p id="problem" role="alert"></p>
+  <details>
+    <summary>Where is my Timeline file?</summary>
+    <p><b>iPhone</b> Google Maps, your picture, Settings, Location &amp; Privacy, Export Timeline data.</p>
+    <p><b>Android</b> Phone Settings, Location, Location services, Timeline, Export Timeline data.</p>
+  </details>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+</main>
+<main id="edit" hidden>
+  <section id="screen">
+    <canvas id="film" width="1080" height="1920" aria-label="The video"></canvas>
+    <button id="play" aria-label="Play or pause"></button>
+  </section>
+  <section id="side">
+    <div class="row">
+      <input id="title" aria-label="Title" maxlength="28">
+      <select id="year" aria-label="Year"></select>
+    </div>
+    <div class="row pick" id="look" role="group" aria-label="Look"><button data-v="pixel">Pixel</button><button data-v="map">Map</button><button data-v="night">Night</button></div>
+    <div class="row pick" id="length" role="group" aria-label="Length"><button data-v="15">15 s</button><button data-v="30">30 s</button><button data-v="60">60 s</button></div>
+    <div id="adder">
+      <input id="add" placeholder="Add a city, or Abu Dhabi x12" aria-label="Add a city" autocomplete="off" spellcheck="false">
+      <div id="found"></div>
+    </div>
+    <ol id="stops"></ol>
+    <div class="row" id="end">
+      <button id="save" class="main">Save video</button>
+      <button id="again">Start over</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+<script type="application/json" id="map">%MAP%</script>
+<script type="application/json" id="cities">%CITIES%</script>
+<script>%JS%</script>
+</body>
+</html>

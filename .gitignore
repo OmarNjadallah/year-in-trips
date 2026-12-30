@@ -1,0 +1,8 @@
+node_modules/
+*.mp4
+# never commit a real export
+Timeline*.json
+location-history*.json
+!examples/*.json
+videos/
+!docs/*.mp4
