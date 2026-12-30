@@ -4,16 +4,16 @@
 
 The "my journey" map video for Instagram, made on your own device. You give it your Google Maps Timeline file and it gives you a video of every trip, with the flights, countries and kilometres counted.
 
-**You don't give your data to anybody.** Your file is read on your own computer or phone, by one page that isn't able to send it anywhere.
+**You don't give your data to anybody.** Your file is read on your own computer, by one page that isn't able to send it anywhere.
 
-[**Open it in your browser**](https://omarnjadallah.github.io/year-in-trips/) · [watch the sample as MP4](docs/sample.mp4)
+[**Get the page**](index.html) · [watch the sample as MP4](docs/sample.mp4)
 
 ![Three looks: Pixel, Map and Night](docs/looks.jpg)
 
 ## Use it
 
-1. [Open the page](https://omarnjadallah.github.io/year-in-trips/), or download [`index.html`](index.html) ("Download raw file") and open that. It's the same file.
-2. Get your Timeline file from your phone and move it to the computer, or stay on the phone.
+1. Download [`index.html`](index.html) (the "Download raw file" button) and open it in Chrome, Edge or Safari on a computer.
+2. Get your Timeline file from your phone and move it to that computer.
    - **iPhone:** Google Maps, your picture, Settings, Location & Privacy, Export Timeline data.
    - **Android:** phone Settings, Location, Location services, Timeline, Export Timeline data.
 3. Press **Open my Timeline file**, pick a look, hide or rename what you like, press **Save video**.
@@ -32,7 +32,6 @@ The names of these menus change now and then. Delete the exported file when you'
 The exact promise:
 
 - Your Timeline file never leaves your device. There are no accounts, cookies, statistics or saved data, and closing the page forgets everything.
-- If you use the web address, GitHub sees that somebody visited, as with any site. It doesn't see your file. The downloaded copy avoids even that.
 - The video shows your cities, months and number of trips. Once you post it, people know those, so hide what you'd rather keep.
 - A browser extension that may read every page could read this one too. That's between you and the extension.
 
