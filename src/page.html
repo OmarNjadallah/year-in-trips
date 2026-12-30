@@ -14,11 +14,19 @@
 <body>
 <main id="start">
   <h1>Your year in trips</h1>
-  <p>A video of every trip, made on this device. Nothing is uploaded.</p>
+  <p>A video of every trip, made on your own device.</p>
+  <div id="get" hidden>
+    <a class="main" href="index.html" download="year-in-trips.html">Download this page</a>
+    <p>Then switch off your internet and open it. It's one file, and it works without a connection.</p>
+    <button id="here">Use it here instead</button>
+  </div>
+  <div id="pick">
+  <p id="net" role="status"></p>
   <button id="open" class="main">Open my Timeline file</button>
   <button id="type">Type my cities</button>
   <button id="sample" class="link">See a made-up year</button>
   <p id="problem" role="alert"></p>
+  </div>
   <details>
     <summary>Where is my Timeline file?</summary>
     <p><b>iPhone</b> Google Maps, your picture, Settings, Location &amp; Privacy, Export Timeline data.</p>

@@ -6,17 +6,30 @@ The "my journey" map video for Instagram, made on your own device. You give it y
 
 **You don't give your data to anybody.** Your file is read on your own device, by one page that isn't able to send it anywhere.
 
-[**Open the page**](https://omarnjadallah.github.io/year-in-trips/) · [watch the sample as MP4](docs/sample.mp4)
+[**Download it**](https://omarnjadallah.github.io/year-in-trips/) · [watch the sample as MP4](docs/sample.mp4)
 
 ![Three looks: Pixel, Map and Night](docs/looks.jpg)
 
-## Use it
+## Use it without trusting us
 
-1. [Open the page](https://omarnjadallah.github.io/year-in-trips/) in Chrome, Edge or Safari. Or download [`index.html`](index.html) ("Download raw file") and open that on a computer. It's the same file.
-2. Get your Timeline file from your phone and open it on the phone, or move it to your computer.
-   - **iPhone:** Google Maps, your picture, Settings, Location & Privacy, Export Timeline data.
-   - **Android:** phone Settings, Location, Location services, Timeline, Export Timeline data.
-3. Press **Open my Timeline file**, pick a look, hide or rename what you like, press **Save video**.
+A website can say "local", but you can't see that by looking at it. With no internet there is nowhere for your data to go, so:
+
+**On a computer**
+
+1. Press **Download this page** on [the web page](https://omarnjadallah.github.io/year-in-trips/), or take [`index.html`](index.html) from here ("Download raw file"). That one file is the whole thing.
+2. Switch off your internet.
+3. Open the file in Chrome, Edge or Safari, press **Open my Timeline file**, pick a look, hide or rename what you like, press **Save video**.
+
+**On a phone**
+
+1. Open [the web page](https://omarnjadallah.github.io/year-in-trips/), then switch on airplane mode.
+2. Pick your file, make the video and save it.
+3. Close the page, then go back online.
+
+**Where the Timeline file is**
+
+- **iPhone:** Google Maps, your picture, Settings, Location & Privacy, Export Timeline data.
+- **Android:** phone Settings, Location, Location services, Timeline, Export Timeline data.
 
 No Timeline? Press **Type my cities**. `Abu Dhabi x12` adds twelve trips there and back.
 
@@ -24,10 +37,10 @@ The names of these menus change now and then. Delete the exported file when you'
 
 ## Check it yourself
 
-- **Turn off your Wi-Fi**, then open your file. Everything still works, because the map and the 7,000 cities are inside the page.
+- **Switch off your internet**, as above. Everything still works, because the map and the 7,000 cities are inside the page.
 - **Watch the network.** In Chrome press F12, choose Network, then make a video. Nothing is sent.
 - **Read it.** It's one file, not squeezed together. Near the top, the line `Content-Security-Policy ... connect-src 'none'` tells your browser to refuse every connection the page tries to make.
-- **See it tested.** On [every change](../../actions), GitHub opens the page in Chrome with no network, makes a video in each look, then tries to send something out on purpose. The test fails if the page asks for anything or if the browser lets it through. It also checks that `index.html` is exactly what the source makes.
+- **See it tested.** On [every change](../../actions), GitHub opens the page in Chrome with no network, makes a video in each look, then tries to send something out on purpose. It also opens the page from a web address, cuts the network, makes a video, closes the page and looks through the browser's storage for anything left behind. The test fails if the page asks for anything, if the browser lets something through, or if something stays. It also checks that `index.html` is exactly what the source makes.
 
 The exact promise:
 

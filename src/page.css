@@ -11,6 +11,9 @@ button:hover { border-color: var(--soft); }
 button:disabled { opacity: .5; cursor: default; }
 #start { max-width: 380px; margin: 0 auto; padding: 14vh 20px 40px; display: grid; gap: 12px; }
 h1 { font-size: 34px; line-height: 1.1; margin: 0; }
+#get, #pick { display: grid; gap: 12px; }
+a.main { display: grid; place-items: center; min-height: 46px; border-radius: 6px; text-decoration: none; }
+#net.off { color: var(--go) !important; }
 #start p { margin: 0; color: var(--soft); }
 #start > p:first-of-type { margin-bottom: 12px; }
 #problem:empty { display: none; }

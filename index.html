@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- This line is the promise: the browser itself refuses every connection this page could try to make. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mea+6D45FfC/wg77zLgGqDx5e9wUG6uHBkiXl9rGUCk='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w32h+dJNDiAEcBqRkM6w47aVMH5HfHuRCXjTcxvfvlc='; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Year in trips</title>
 <link rel="icon" href="data:,">
@@ -21,6 +21,9 @@ button:hover { border-color: var(--soft); }
 button:disabled { opacity: .5; cursor: default; }
 #start { max-width: 380px; margin: 0 auto; padding: 14vh 20px 40px; display: grid; gap: 12px; }
 h1 { font-size: 34px; line-height: 1.1; margin: 0; }
+#get, #pick { display: grid; gap: 12px; }
+a.main { display: grid; place-items: center; min-height: 46px; border-radius: 6px; text-decoration: none; }
+#net.off { color: var(--go) !important; }
 #start p { margin: 0; color: var(--soft); }
 #start > p:first-of-type { margin-bottom: 12px; }
 #problem:empty { display: none; }
@@ -63,11 +66,19 @@ details b { color: var(--text); }
 <body>
 <main id="start">
   <h1>Your year in trips</h1>
-  <p>A video of every trip, made on this device. Nothing is uploaded.</p>
+  <p>A video of every trip, made on your own device.</p>
+  <div id="get" hidden>
+    <a class="main" href="index.html" download="year-in-trips.html">Download this page</a>
+    <p>Then switch off your internet and open it. It's one file, and it works without a connection.</p>
+    <button id="here">Use it here instead</button>
+  </div>
+  <div id="pick">
+  <p id="net" role="status"></p>
   <button id="open" class="main">Open my Timeline file</button>
   <button id="type">Type my cities</button>
   <button id="sample" class="link">See a made-up year</button>
   <p id="problem" role="alert"></p>
+  </div>
   <details>
     <summary>Where is my Timeline file?</summary>
     <p><b>iPhone</b> Google Maps, your picture, Settings, Location &amp; Privacy, Export Timeline data.</p>
@@ -2882,6 +2893,22 @@ If you want to offset all timestamps of a track such that the first one is zero,
   var busy = null;
   var MODES = { fly: "Flight", road: "Road", train: "Train", boat: "Boat" };
   var day = (s) => new Date(s.from + s.off * 6e4).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  if (!document.URL.startsWith("file:") && !matchMedia("(pointer: coarse)").matches) {
+    $("get").hidden = false;
+    $("pick").hidden = true;
+  }
+  $("here").onclick = () => {
+    $("get").hidden = true;
+    $("pick").hidden = false;
+  };
+  function net() {
+    const off = !navigator.onLine, phone2 = matchMedia("(pointer: coarse)").matches;
+    $("net").className = off ? "off" : "";
+    $("net").textContent = off ? "Your internet is off. Go ahead, and close this page before you switch it on again." : `Want to be sure? ${phone2 ? "Switch on airplane mode" : "Switch off your internet"} first. Everything still works.`;
+  }
+  addEventListener("online", net);
+  addEventListener("offline", net);
+  net();
   $("open").onclick = () => $("file").click();
   $("file").onchange = async (e) => {
     const f = e.target.files[0];
@@ -2898,6 +2925,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
     $("start").hidden = false;
     $("edit").hidden = true;
     pause();
+    $("get").hidden = true;
+    $("pick").hidden = false;
     $("problem").textContent = "Reading…";
     await new Promise((r) => setTimeout(r, 30));
     try {

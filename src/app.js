@@ -16,6 +16,17 @@ const MODES = {fly: 'Flight', road: 'Road', train: 'Train', boat: 'Boat'};
 const day = s => new Date(s.from + s.off * 6e4).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
 
 /* ---------- start ---------- */
+// On the web, a computer is offered the file to keep. A phone can't open such a file, so there it's airplane mode.
+if (!document.URL.startsWith('file:') && !matchMedia('(pointer: coarse)').matches) { $('get').hidden = false; $('pick').hidden = true; }
+$('here').onclick = () => { $('get').hidden = true; $('pick').hidden = false; };
+function net() {
+  const off = !navigator.onLine, phone = matchMedia('(pointer: coarse)').matches;
+  $('net').className = off ? 'off' : '';
+  $('net').textContent = off ? 'Your internet is off. Go ahead, and close this page before you switch it on again.'
+    : `Want to be sure? ${phone ? 'Switch on airplane mode' : 'Switch off your internet'} first. Everything still works.`;
+}
+addEventListener('online', net); addEventListener('offline', net); net();
+
 $('open').onclick = () => $('file').click();
 $('file').onchange = async e => {
   const f = e.target.files[0]; e.target.value = '';
@@ -26,7 +37,7 @@ addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.fil
 
 async function load(f) {
   $('start').hidden = false; $('edit').hidden = true; pause();
-  $('problem').textContent = 'Reading…';
+  $('get').hidden = true; $('pick').hidden = false; $('problem').textContent = 'Reading…';
   await new Promise(r => setTimeout(r, 30));
   try {
     let json;
